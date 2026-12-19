@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Anggaran Panitia | Natal MPK</title>
+  <meta name="description" content="Fitur interaktif Natal MPK: kalkulator anggaran panitia dengan riwayat perhitungan yang tersimpan di localStorage dan tombol hapus riwayat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 48 48" role="img" aria-label="Logo Natal MPK" focusable="false">
+          <circle cx="24" cy="24" r="22" style="fill:var(--color-accent);stroke:var(--color-white);stroke-width:2"></circle>
+          <path d="M24 7l4.2 8.9 9.8 1.2-7.2 6.7 1.9 9.7L24 28.6l-8.7 4.9 1.9-9.7L10 17.1l9.8-1.2z" style="fill:var(--color-primary)"></path>
+          <path d="M16 39h16" style="stroke:var(--color-primary);stroke-width:3;stroke-linecap:round"></path>
+        </svg>
+        <span class="brand-text">Natal MPK<small>Perayaan &amp; Panitia</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Buka menu navigasi">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a class="active" href="fitur.html" aria-current="page">Fitur</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="page-hero" aria-labelledby="judul-halaman">
+      <div class="container">
+        <h1 id="judul-halaman">Kalkulator Anggaran Panitia</h1>
+        <p>Hitung pengeluaran tiap seksi, pantau sisa anggaran, dan simpan riwayatnya di peramban Anda.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="judul-kalkulator">
+      <div class="container">
+        <h2 class="sr-only" id="judul-kalkulator">Kalkulator anggaran</h2>
+        <noscript><p class="empty-state">Kalkulator membutuhkan JavaScript. Silakan aktifkan JavaScript pada peramban Anda.</p></noscript>
+        <div class="layout-split">
+          <div class="form-card reveal">
+            <h2 id="judul-tambah">Tambah Pengeluaran</h2>
+            <form id="form-pengeluaran" class="form-grid" aria-labelledby="judul-tambah" novalidate>
+              <div class="field">
+                <label for="pilih-kategori">Seksi atau kategori</label>
+                <select id="pilih-kategori" name="kategori" aria-describedby="pilih-kategori-error" required></select>
+                <p class="error-msg" id="pilih-kategori-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="nama-item">Nama pengeluaran</label>
+                <input type="text" id="nama-item" name="nama" maxlength="60" autocomplete="off" placeholder="Contoh: Kue dan air minum" aria-describedby="nama-item-error" required>
+                <p class="error-msg" id="nama-item-error" aria-live="polite"></p>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field">
+                  <label for="jumlah-item">Jumlah</label>
+                  <input type="text" id="jumlah-item" name="jumlah" inputmode="numeric" autocomplete="off" placeholder="Contoh: 50" aria-describedby="jumlah-item-error" required>
+                  <p class="error-msg" id="jumlah-item-error" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label for="harga-item">Harga satuan (Rp)</label>
+                  <input type="text" id="harga-item" name="harga" inputmode="numeric" autocomplete="off" placeholder="Contoh: 5000" aria-describedby="harga-item-error" required>
+                  <p class="error-msg" id="harga-item-error" aria-live="polite"></p>
+                </div>
+              </div>
+              <p class="meta" id="subtotal-preview" aria-live="polite">Subtotal: Rp0</p>
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">Tambah ke Perhitungan</button>
+              </div>
+              <p class="form-status" id="status-pengeluaran" role="status" hidden></p>
+            </form>
+          </div>
+
+          <div class="panel reveal">
+            <h2 id="judul-ringkasan">Ringkasan Anggaran</h2>
+            <form id="form-anggaran" class="form-grid" aria-labelledby="judul-ringkasan" novalidate>
+              <div class="field">
+                <label for="input-anggaran">Total anggaran tersedia (Rp)</label>
+                <input type="text" id="input-anggaran" name="anggaran" inputmode="numeric" autocomplete="off" placeholder="Contoh: 5000000" aria-describedby="input-anggaran-error" required>
+                <p class="error-msg" id="input-anggaran-error" aria-live="polite"></p>
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn btn-secondary">Simpan Anggaran</button>
+              </div>
+              <p class="form-status" id="status-anggaran" role="status" hidden></p>
+            </form>
+
+            <div class="result-box summary-box">
+              <span>Total pengeluaran</span>
+              <strong id="total-pengeluaran">Rp0</strong>
+            </div>
+
+            <div class="progress" id="progress-anggaran" role="progressbar" aria-label="Pemakaian anggaran" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="meta" id="progress-label">Atur anggaran untuk melihat persentase pemakaian.</p>
+            <p class="form-status" id="status-ringkasan" role="status" hidden></p>
+
+            <ul class="info-list">
+              <li><strong>Anggaran tersedia:</strong> <span id="nilai-anggaran">Belum diatur</span></li>
+              <li><strong>Sisa anggaran:</strong> <span id="nilai-sisa">-</span></li>
+              <li><strong>Jumlah baris pengeluaran:</strong> <span id="jumlah-baris">0</span></li>
+            </ul>
+
+            <h3>Rincian per Kategori</h3>
+            <ul class="info-list" id="rincian-kategori"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="judul-riwayat">
+      <div class="container">
+        <h2 class="section-title" id="judul-riwayat" tabindex="-1">Riwayat Perhitungan</h2>
+        <p class="section-lead">Riwayat tersimpan di peramban ini (localStorage) dan tetap tampil setelah halaman dimuat ulang.</p>
+        <div class="actions riwayat-aksi">
+          <button type="button" class="btn btn-danger" id="hapus-riwayat" data-konfirmasi="0">Hapus Riwayat</button>
+        </div>
+        <p class="form-status" id="status-riwayat" role="status" hidden></p>
+        <ul class="list-plain" id="daftar-riwayat"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <h2>Natal MPK</h2>
+          <p data-site="slogan">Bersama Menyambut Sukacita Natal</p>
+          <p data-site="lokasi">Aula Sekolah, Medan, Sumatera Utara</p>
+        </div>
+        <div>
+          <h2>Navigasi</h2>
+          <ul class="footer-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="katalog.html">Katalog</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="fitur.html">Fitur</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Tautan</h2>
+          <ul class="footer-links">
+            <li><a href="https://github.com/" data-site-href="repoUrl" target="_blank" rel="noopener noreferrer">Repositori GitHub</a></li>
+            <li><a href="kontak.html">Hubungi Panitia</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">&copy; <span data-tahun>2026</span> Natal MPK. Proyek website perayaan dan panitia Natal MPK.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/interaktif.js"></script>
+</body>
+</html>
