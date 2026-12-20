@@ -125,7 +125,7 @@ const KATALOG = [
     kategori: "Dokumentasi",
     ringkasan: "Pengambilan foto dan video untuk arsip serta publikasi MPK.",
     deskripsi: "kami mendokumentasi mengabadikan setiap rangkaian acara, mulai dari persiapan hingga penutupan. Hasilnya dipilih, dikompres, dan dipublikasikan sebagai arsip kegiatan MPK.",
-    penanggungJawab: "may lasmarito sihombing",
+    penanggungJawab: "Seksi Dokumentasi",
     waktu: "18 sampai 19 Desember 2026",
     lokasi: "Seluruh Area Acara di aula mini",
     kebutuhan: ["Kamera atau ponsel", "Penyimpanan foto", "Jadwal liputan", "Editor"],
@@ -165,9 +165,7 @@ const KEUNGGULAN = [
 const TIM = [
   { nama: "[Nama Anggota 1]", nim: "[NIM 1]", bagian: "[Bagian yang dikerjakan 1]" },
   { nama: "[Nama Anggota 2]", nim: "[NIM 2]", bagian: "[Bagian yang dikerjakan 2]" },
-  { nama: "[Nama Anggota 3]", nim: "[NIM 3]", bagian: "[Bagian yang dikerjakan 3]" }
-];
-
+ ];
 const NAV_MENU = [
   { href: "index.html", label: "Beranda" },
   { href: "tentang.html", label: "Tentang" },
